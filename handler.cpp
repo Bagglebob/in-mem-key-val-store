@@ -40,7 +40,7 @@ RedClone::Resp RedClone::executeCommand(const Resp &command, KVStore &store)
         {
             return Resp(RespType::Error, "ERR wrong number of arguments for 'DEL'");
         }
-        return Resp(RespType::Integer, store.del(args[1]) ? "(integer) 1" : "(integer) 0");
+        return Resp(RespType::Integer, store.del(args[1]) ? "1" : "0");
     default:
         return Resp(RespType::Error, "ERR unknown command '" + args[0] + "'");
     }
